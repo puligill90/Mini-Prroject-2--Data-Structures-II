@@ -1,0 +1,142 @@
+package ds2;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/*
+ *  CREATED BY: Kenny Mauricio Davila Castellanos
+ *       FOR : DATA STRUCTURES II
+ *   DO NOT REDISTRIBUTE!
+ *
+ *  Be aware that this file might be changed during grading!
+ */
+public class Assignment1_TestData {
+    public final String[] inputs;
+    public final Token[][] expected_tokens;
+    public final ArrayList<String>[] expected_per_level_traversals;
+    public final ArrayList<String>[] expected_post_order_traversals;
+    public final Double[] results;
+
+    public Assignment1_TestData(){
+        this.inputs = new String[]{
+            "7",
+            "(1+2)",
+            "((2+4)*5)",
+            "(2+(4*5))",
+            "((5+(3*3))/2)",
+            "(((9-6)+2)-(1+(5*2)))"
+        };
+
+        this.expected_tokens = new Token[][]{
+            {
+                new Token(TokenType.Operand, "7")
+            },
+            {
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "1"),
+                new Token(TokenType.Operator, "+"),
+                new Token(TokenType.Operand, "2"),
+                new Token(TokenType.RightPar, ")")
+            },
+            {
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "2"),
+                new Token(TokenType.Operator, "+"),
+                new Token(TokenType.Operand, "4"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.Operator, "*"),
+                new Token(TokenType.Operand, "5"),
+                new Token(TokenType.RightPar, ")")
+            },
+            {
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "2"),
+                new Token(TokenType.Operator, "+"),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "4"),
+                new Token(TokenType.Operator, "*"),
+                new Token(TokenType.Operand, "5"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.RightPar, ")")
+            },
+            {
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "5"),
+                new Token(TokenType.Operator, "+"),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "3"),
+                new Token(TokenType.Operator, "*"),
+                new Token(TokenType.Operand, "3"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.Operator, "/"),
+                new Token(TokenType.Operand, "2"),
+                new Token(TokenType.RightPar, ")")
+            },
+            {
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "9"),
+                new Token(TokenType.Operator, "-"),
+                new Token(TokenType.Operand, "6"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.Operator, "+"),
+                new Token(TokenType.Operand, "2"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.Operator, "-"),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "1"),
+                new Token(TokenType.Operator, "+"),
+                new Token(TokenType.LeftPar, "("),
+                new Token(TokenType.Operand, "5"),
+                new Token(TokenType.Operator, "*"),
+                new Token(TokenType.Operand, "2"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.RightPar, ")"),
+                new Token(TokenType.RightPar, ")")
+            },
+        };
+
+        this.expected_per_level_traversals = new ArrayList[]{
+            new ArrayList<>(List.of("7")),
+            new ArrayList<>(List.of("+", "1", "2")),
+            new ArrayList<>(List.of("*", "+", "5", "2", "4")),
+            new ArrayList<>(List.of("+", "2", "*", "4", "5")),
+            new ArrayList<>(List.of("/", "+", "2", "5", "*", "3", "3")),
+            new ArrayList<>(List.of("-", "+", "+", "-", "2", "1", "*", "9", "6", "5", "2"))
+        };
+
+        this.expected_post_order_traversals = new ArrayList[]{
+            new ArrayList<>(List.of("7")),
+            new ArrayList<>(List.of("1", "2", "+")),
+            new ArrayList<>(List.of("2", "4", "+", "5", "*")),
+            new ArrayList<>(List.of("2", "4", "5", "*", "+")),
+            new ArrayList<>(List.of("5", "3", "3", "*", "+", "2", "/")),
+            new ArrayList<>(List.of("9", "6", "-", "2", "+", "1", "5", "2", "*", "+","-"))
+        };
+
+        /*
+            "7",
+            "(1+2)",
+            "((2+4)*5)",
+            "(2+(4*5))",
+            "((5+(3*3))/2)",
+            "(((9-6)+2)-(1+(5*2)))"
+        * */
+        this.results = new Double[]{
+            7.0,
+            3.0,
+            30.0,
+            22.0,
+            7.0,
+            -6.0
+        };
+    }
+
+    public int n_cases(){
+        return this.inputs.length;
+    }
+}
